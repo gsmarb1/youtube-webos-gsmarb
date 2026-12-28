@@ -80,8 +80,8 @@ Review changes made since 0.3.8 [here](https://github.com/NicholasBly/youtube-we
 ## Installation
 
 - Use [webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) - app is available via repo link: https://raw.githubusercontent.com/gsmarb1/youtube-webos-gsmarb/main/repo.json
-- Use [Device Manager app](https://github.com/webosbrew/dev-manager-desktop) - see [Releases](https://github.com/NicholasBly/youtube-webos/releases) for a
-  prebuilt `.ipk` binary file. A webOS22+ .ipk is available for users on 2022+ TVs, supporting webOS22-25. These are lighter, more optimized builds for newer hardware, without translation layers needed for older TVs.
+- Use [Device Manager app](https://github.com/webosbrew/dev-manager-desktop) - see [Releases](https://github.com/gsmarb1/youtube-webos-gsmarb/releases) for a
+  prebuilt `.ipk` binary file. A webOS22+ .ipk is available for users on 2022+ TVs, supporting webOS 22-26. These are lighter, more optimized builds for newer hardware, without translation layers needed for older TVs.
 - Use [webOS TV CLI tools](https://webostv.developer.lge.com/develop/tools/cli-installation) -
   `ares-install youtube...ipk` (For more information on configuring the webOS CLI tools, see [below](#development-tv-setup))
 
@@ -118,13 +118,13 @@ luna-send-pub -n 1 'luna://com.webos.service.eim/deleteDevice' '{"appId":"youtub
 - Clone the repository
 
 ```sh
-git clone https://github.com/NicholasBly/youtube-webos.git
+git clone https://github.com/gsmarb1/youtube-webos-gsmarb.git
 ```
 
 - Enter the folder and build the App, this will generate a `*.ipk` file.
 
 ```sh
-cd youtube-webos
+cd youtube-webos-gsmarb
 
 # Install dependencies (need to do this only when updating local repository / package.json is changed)
 npm install

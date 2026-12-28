@@ -70,8 +70,7 @@ const t = report.check;
     );
 
     r = detect(
-      base +
-        'Chrome/132.0.0.0 Safari/537.36 WebAppManager _TV_O18/43.10.20 (LG, OLED55C5, wired)'
+      base + 'Chrome/132.0.0.0 Safari/537.36 WebAppManager _TV_O18/43.10.20 (LG, OLED55C5, wired)'
     );
     t(
       'firmware 43+ (internal 11.x, set updated to webOS 26): detected 26, counts as 25+',
