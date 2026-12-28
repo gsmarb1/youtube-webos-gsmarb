@@ -60,3 +60,13 @@ jobs:
           omitDraftDuringUpdate: true
           omitPrereleaseDuringUpdate: true
           artifacts: '*.ipk,*.manifest.json'
+
+  # A release created with GITHUB_TOKEN does not fire the release event,
+  # so update repo.json explicitly; this is what Homebrew Channel reads.
+  update-repo:
+    needs: build-and-release
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/build_repo.yml
