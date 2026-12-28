@@ -9,7 +9,18 @@
 
 An upgraded fork of webosbrew's youtube-webos with extended features and fixes.
 
-## This fork (0.8.6)
+## This fork (0.8.7)
+
+- **In-app updates:** the app checks this repository's `repo.json` on GitHub
+  after launch and every 6 hours, announces a newer release inside the app
+  (never over a video), and the settings' Updates section (Green button)
+  shows the current/newest version with one button. On TVs that expose the
+  Luna bridge (older webOS) that button downloads the new .ipk from GitHub
+  and installs it over the app through the Homebrew Channel installer, with
+  progress. On **webOS 25 and newer** the app runs in netcast mode without
+  that bridge and cannot install itself: it says so and points at the
+  Homebrew Channel's **Update** button instead. The check can be switched
+  off in the same section.
 
 - Correctly detects **webOS 26** (internal 11.x, firmware 43+, Chromium 132),
   including 2025 sets updated by webOS Re:New. Before, such a set was

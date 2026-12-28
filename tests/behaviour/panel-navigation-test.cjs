@@ -167,7 +167,7 @@ function expectFocus(what, expected) {
 
   // ---- wrapping between the tab and the last control ----------------------------------
   const mainControls = d.querySelectorAll(
-    '#ytaf-page-main input:not([disabled]), #ytaf-page-main .ytaf-cycle-row'
+    '#ytaf-page-main input:not([disabled]), #ytaf-page-main .ytaf-cycle-row, #ytaf-page-main button:not([disabled])'
   );
   const last = mainControls[mainControls.length - 1];
   last.focus();

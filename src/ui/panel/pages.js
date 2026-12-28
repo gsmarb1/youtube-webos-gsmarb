@@ -11,6 +11,13 @@ import {
 import { titleFormattingSupported } from '../../features/dearrow/index.js';
 import { playbackSpeedSupported } from '../../features/playback-speed/index.js';
 import { isGuestMode } from '../../core/guest-mode.js';
+import {
+  describeUpdateState,
+  getUpdateState,
+  installUpdate,
+  isNewerVersion,
+  onUpdateState
+} from '../../features/update-check/index.js';
 import { getWebOSVersion } from '../../core/webos.js';
 import { createElement } from '../dom.js';
 import { SHORTCUT_KEYS } from '../../core/config-options.js';
@@ -96,7 +103,32 @@ export function buildMainPage() {
       createConfigCheckbox('disableNotifications')
     ])
   );
+  pageMain.appendChild(buildUpdatesSection());
   return pageMain;
+}
+
+/**
+ * The Updates section: the check switch, a status line (current version,
+ * newest release, install progress) and one button that checks now, or
+ * downloads and installs the newer release from inside the app where the
+ * TV allows it (features/update-check).
+ */
+function buildUpdatesSection() {
+  const status = helpLine(describeUpdateState());
+  const button = createElement('button', {
+    class: 'ytaf-update-btn',
+    text: 'Check now',
+    events: { click: () => installUpdate() }
+  });
+  /** Keeps the status line and the button label on the update state. */
+  const sync = () => {
+    status.textContent = describeUpdateState();
+    const state = getUpdateState();
+    button.textContent = isNewerVersion(state.latest) ? 'Update to ' + state.latest : 'Check now';
+  };
+  onUpdateState(sync);
+  sync();
+  return createSection('Updates', [createConfigCheckbox('checkForUpdates'), status, button]);
 }
 
 // --- Page 2: SponsorBlock ---

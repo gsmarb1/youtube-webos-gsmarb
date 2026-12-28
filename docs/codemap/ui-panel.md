@@ -18,7 +18,7 @@ Modules: [ui/panel/controls/checkbox.js](#mod-controls-checkbox-js), [ui/panel/c
 A checkbox row for boolean setting `key`, labelled with its description; it writes the setting when toggled and follows changes made elsewhere.
 
 - **Calls:** [core/config.js › configAddChangeListener](core.md#fn-config-js-configaddchangelistener), [core/config.js › configGetDesc](core.md#fn-config-js-configgetdesc), [core/config.js › configRead](core.md#fn-config-js-configread), [core/config.js › configWrite](core.md#fn-config-js-configwrite), [ui/dom.js › createElement](ui.md#fn-dom-js-createelement)
-- **Called by:** [ui/panel/pages.js › buildDeArrowPage](#fn-pages-js-builddearrowpage), [ui/panel/pages.js › buildMainPage](#fn-pages-js-buildmainpage), [ui/panel/pages.js › buildSponsorPage](#fn-pages-js-buildsponsorpage), [ui/panel/pages.js › buildUITweaksPage](#fn-pages-js-builduitweakspage)
+- **Called by:** [ui/panel/pages.js › buildDeArrowPage](#fn-pages-js-builddearrowpage), [ui/panel/pages.js › buildMainPage](#fn-pages-js-buildmainpage), [ui/panel/pages.js › buildSponsorPage](#fn-pages-js-buildsponsorpage), [ui/panel/pages.js › buildUITweaksPage](#fn-pages-js-builduitweakspage), [ui/panel/pages.js › buildUpdatesSection](#fn-pages-js-buildupdatessection)
 
 <a id="fn-controls-checkbox-js-setunavailable"></a>
 **`setUnavailable(row, on)`** · function, exported · L41–47
@@ -255,7 +255,7 @@ The shelf opacity applies under OLED-Care Mode only (ui/styles/html-classes.js).
 A titled group of rows; `variant` adds a class (ytaf-section-2col lays the rows out in two columns).
 
 - **Calls:** [ui/dom.js › createElement](ui.md#fn-dom-js-createelement)
-- **Called by:** [ui/panel/pages.js › buildDeArrowPage](#fn-pages-js-builddearrowpage), [ui/panel/pages.js › buildMainPage](#fn-pages-js-buildmainpage), [ui/panel/pages.js › buildUITweaksPage](#fn-pages-js-builduitweakspage)
+- **Called by:** [ui/panel/pages.js › buildDeArrowPage](#fn-pages-js-builddearrowpage), [ui/panel/pages.js › buildMainPage](#fn-pages-js-buildmainpage), [ui/panel/pages.js › buildUITweaksPage](#fn-pages-js-builduitweakspage), [ui/panel/pages.js › buildUpdatesSection](#fn-pages-js-buildupdatessection)
 
 <a id="mod-focus-trap-js"></a>
 
@@ -473,18 +473,18 @@ Stops handling keys (the panel closed).
 
 > The five pages of the options panel. Each builder returns its page element; the panel appends it and decides when it is built (Main up front, the rest one per frame once the panel is on screen).
 
-249 lines · imports [core/config.js](core.md#mod-config-js), [features/dearrow/index.js](features-dearrow.md#mod-index-js), [features/playback-speed/index.js](features-playback-speed.md#mod-index-js), [core/guest-mode.js](core.md#mod-guest-mode-js), [core/webos.js](core.md#mod-webos-js), [ui/dom.js](ui.md#mod-dom-js), [core/config-options.js](core.md#mod-config-options-js), [ui/panel/controls/index.js](#mod-controls-index-js) · imported by [ui/panel/panel.js](#mod-panel-js)
+281 lines · imports [core/config.js](core.md#mod-config-js), [features/dearrow/index.js](features-dearrow.md#mod-index-js), [features/playback-speed/index.js](features-playback-speed.md#mod-index-js), [core/guest-mode.js](core.md#mod-guest-mode-js), [features/update-check/index.js](features-update-check.md#mod-index-js), [core/webos.js](core.md#mod-webos-js), [ui/dom.js](ui.md#mod-dom-js), [core/config-options.js](core.md#mod-config-options-js), [ui/panel/controls/index.js](#mod-controls-index-js) · imported by [ui/panel/panel.js](#mod-panel-js)
 
 <a id="fn-pages-js-helpline"></a>
-**`helpLine(text)`** · arrow · L34–34
+**`helpLine(text)`** · arrow · L41–41
 
 A line of small help text under a row.
 
 - **Calls:** [ui/dom.js › createElement](ui.md#fn-dom-js-createelement)
-- **Called by:** [buildDeArrowPage](#fn-pages-js-builddearrowpage), [buildUITweaksPage](#fn-pages-js-builduitweakspage)
+- **Called by:** [buildDeArrowPage](#fn-pages-js-builddearrowpage), [buildUITweaksPage](#fn-pages-js-builduitweakspage), [buildUpdatesSection](#fn-pages-js-buildupdatessection)
 
 <a id="fn-pages-js-footnote"></a>
-**`footNote(text)`** · arrow · L37–37
+**`footNote(text)`** · arrow · L44–44
 
 The centred small print at the foot of a page: what the feature is and where it comes from.
 
@@ -492,15 +492,15 @@ The centred small print at the foot of a page: what the feature is and where it 
 - **Called by:** [buildDeArrowPage](#fn-pages-js-builddearrowpage), [buildSponsorPage](#fn-pages-js-buildsponsorpage)
 
 <a id="fn-pages-js-buildmainpage"></a>
-**`buildMainPage()`** · function, exported · L44–100
+**`buildMainPage()`** · function, exported · L51–108
 
 The Main page: Cosmetic Filtering (Ad Blocking and the filters that depend on it, greyed out while it is off), then the other features.
 
-- **Calls:** [core/config.js › configAddChangeListener](core.md#fn-config-js-configaddchangelistener), [core/guest-mode.js › isGuestMode](core.md#fn-guest-mode-js-isguestmode), [ui/dom.js › createElement](ui.md#fn-dom-js-createelement), [ui/panel/controls/checkbox.js › createConfigCheckbox](#fn-controls-checkbox-js-createconfigcheckbox), [ui/panel/controls/cycle-row.js › createChoiceControl](#fn-controls-cycle-row-js-createchoicecontrol), [ui/panel/controls/cycle-row.js › createLogoControl](#fn-controls-cycle-row-js-createlogocontrol), [ui/panel/controls/cycle-row.js › createThumbnailQualityControl](#fn-controls-cycle-row-js-createthumbnailqualitycontrol), [ui/panel/controls/cycle-row.js › createVideoCodecControl](#fn-controls-cycle-row-js-createvideocodeccontrol), [ui/panel/controls/section.js › createSection](#fn-controls-section-js-createsection), [buildMainPage.updateDependencyState](#fn-pages-js-buildmainpage-updatedependencystate)
+- **Calls:** [core/config.js › configAddChangeListener](core.md#fn-config-js-configaddchangelistener), [core/guest-mode.js › isGuestMode](core.md#fn-guest-mode-js-isguestmode), [ui/dom.js › createElement](ui.md#fn-dom-js-createelement), [ui/panel/controls/checkbox.js › createConfigCheckbox](#fn-controls-checkbox-js-createconfigcheckbox), [ui/panel/controls/cycle-row.js › createChoiceControl](#fn-controls-cycle-row-js-createchoicecontrol), [ui/panel/controls/cycle-row.js › createLogoControl](#fn-controls-cycle-row-js-createlogocontrol), [ui/panel/controls/cycle-row.js › createThumbnailQualityControl](#fn-controls-cycle-row-js-createthumbnailqualitycontrol), [ui/panel/controls/cycle-row.js › createVideoCodecControl](#fn-controls-cycle-row-js-createvideocodeccontrol), [ui/panel/controls/section.js › createSection](#fn-controls-section-js-createsection), [buildMainPage.updateDependencyState](#fn-pages-js-buildmainpage-updatedependencystate), [buildUpdatesSection](#fn-pages-js-buildupdatessection)
 - **Settings:** listens to `enableAdBlock`; uses `enableTrackingBlock`, `removeGlobalShorts`, `removeLiveVideos`, `removeTopLiveGames`, `removeMostRelevant`, `hideGuestSignInPrompts`, `forceHighResVideo`, `hideEndcards`, `enableReturnYouTubeDislike`, `enableAutoLogin`, `upgradeThumbnails`, `showWatch`, `enableOledCareMode`, `disableNotifications`
 
 <a id="fn-pages-js-buildmainpage-updatedependencystate"></a>
-**`buildMainPage.updateDependencyState()`** · arrow · L70–75
+**`buildMainPage.updateDependencyState()`** · arrow · L77–82
 
 Greys out the rows that depend on Ad Blocking while it is off.
 
@@ -508,8 +508,25 @@ Greys out the rows that depend on Ad Blocking while it is off.
 - **Called by:** [buildMainPage](#fn-pages-js-buildmainpage)
 - **Settings:** reads `enableAdBlock`
 
+<a id="fn-pages-js-buildupdatessection"></a>
+**`buildUpdatesSection()`** · function · L116–132
+
+The Updates section: the check switch, a status line (current version, newest release, install progress) and one button that checks now, or downloads and installs the newer release from inside the app where the TV allows it (features/update-check).
+
+- **Calls:** [features/update-check/index.js › describeUpdateState](features-update-check.md#fn-index-js-describeupdatestate), [features/update-check/index.js › installUpdate](features-update-check.md#fn-index-js-installupdate), [features/update-check/index.js › onUpdateState](features-update-check.md#fn-index-js-onupdatestate), [ui/dom.js › createElement](ui.md#fn-dom-js-createelement), [ui/panel/controls/checkbox.js › createConfigCheckbox](#fn-controls-checkbox-js-createconfigcheckbox), [ui/panel/controls/section.js › createSection](#fn-controls-section-js-createsection), [buildUpdatesSection.sync](#fn-pages-js-buildupdatessection-sync), [helpLine](#fn-pages-js-helpline)
+- **Called by:** [buildMainPage](#fn-pages-js-buildmainpage)
+- **Settings:** uses `checkForUpdates`
+
+<a id="fn-pages-js-buildupdatessection-sync"></a>
+**`buildUpdatesSection.sync()`** · arrow · L124–128
+
+Keeps the status line and the button label on the update state.
+
+- **Calls:** [features/update-check/index.js › describeUpdateState](features-update-check.md#fn-index-js-describeupdatestate), [features/update-check/index.js › getUpdateState](features-update-check.md#fn-index-js-getupdatestate), [features/update-check/index.js › isNewerVersion](features-update-check.md#fn-index-js-isnewerversion)
+- **Called by:** [buildUpdatesSection](#fn-pages-js-buildupdatessection)
+
 <a id="fn-pages-js-buildsponsorpage"></a>
-**`buildSponsorPage()`** · function, exported · L104–135
+**`buildSponsorPage()`** · function, exported · L136–167
 
 The SponsorBlock page: the switch, one row per category, and the SponsorBlock options.
 
@@ -517,7 +534,7 @@ The SponsorBlock page: the switch, one row per category, and the SponsorBlock op
 - **Settings:** uses `enableSponsorBlock`, `sbMode_sponsor`, `sbMode_intro`, `sbMode_outro`, `sbMode_interaction`, `sbMode_selfpromo`, `sbMode_musicofftopic`, `sbMode_filler`, `sbMode_hook`, `sbMode_preview`, `sbMode_highlight`, `enableMutedSegments`, `skipSegmentsOnce`, `sbFullVideoLabel`, `sbShowTimeWithSkips`
 
 <a id="fn-pages-js-builddearrowpage"></a>
-**`buildDeArrowPage()`** · function, exported · L143–186
+**`buildDeArrowPage()`** · function, exported · L175–218
 
 The DeArrow page: the switch and the logo, then the title and thumbnail options, greyed out while it is off (and the thumbnail fallback while crowdsourced thumbnails are). Title formatting is in the webOS 22+ build only (features/dearrow/titles.js): the legacy one gets no formatting rows.
 
@@ -525,7 +542,7 @@ The DeArrow page: the switch and the logo, then the title and thumbnail options,
 - **Settings:** listens to `enableDeArrow`, `dearrowCrowdThumbnails`; uses `dearrowShowBadge`, `dearrowCrowdTitles`, `dearrowTitleFormatting`, `dearrowCleanEmojis`, `dearrowThumbnailFallback`
 
 <a id="fn-pages-js-builddearrowpage-sync"></a>
-**`buildDeArrowPage.sync()`** · arrow · L174–181
+**`buildDeArrowPage.sync()`** · arrow · L206–213
 
 Greys out the rows while DeArrow is off, and the fallback while crowdsourced thumbnails are.
 
@@ -534,14 +551,14 @@ Greys out the rows while DeArrow is off, and the fallback while crowdsourced thu
 - **Settings:** reads `enableDeArrow`, `dearrowCrowdThumbnails`
 
 <a id="fn-pages-js-buildshortcutspage"></a>
-**`buildShortcutsPage()`** · function, exported · L190–200
+**`buildShortcutsPage()`** · function, exported · L222–232
 
 The Shortcuts page: one row per configurable key.
 
 - **Calls:** [ui/dom.js › createElement](ui.md#fn-dom-js-createelement), [ui/panel/controls/cycle-row.js › createShortcutControl](#fn-controls-cycle-row-js-createshortcutcontrol)
 
 <a id="fn-pages-js-builduitweakspage"></a>
-**`buildUITweaksPage()`** · function, exported · L207–249
+**`buildUITweaksPage()`** · function, exported · L239–281
 
 The UI Tweaks page: shelf opacity, previews, titles, rows ahead, Liquid Glass, the theme, the emoji fix on webOS 3/4, and playback speed where the TV can (webOS 23 and newer).
 

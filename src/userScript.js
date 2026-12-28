@@ -38,6 +38,7 @@ import './features/screensaver-fix/index.js';
 import './features/comments-fix.js';
 import './features/watch/index.js';
 import './features/lang-settings-fix.ts';
+import { initUpdateCheck } from './features/update-check/index.js';
 // Installs itself once its setting is on; the legacy build has a stand-in.
 import './features/playback-speed/index.js';
 import { createLogger } from './core/log.js';
@@ -60,6 +61,9 @@ if (typeof installBufferLimit === 'function' && getWebOSVersion() <= 4) {
 // (it rides on Ad Blocking, as the panel shows).
 initLogoStyle();
 startTrackingBlock();
+// The in-app update check waits a while after launch before its first
+// fetch, so starting it here costs the first page nothing.
+initUpdateCheck();
 
 (function oneTimeParamsCheck() {
   const params = extractLaunchParams();

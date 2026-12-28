@@ -181,3 +181,24 @@
   padding-top: 1.5vh;
   border-top: 0.09vh solid rgba(0, 212, 255, 0.2);
 }
+
+/* The Updates section's one button: check now, or install the newer
+   release (pages.js buildUpdatesSection). */
+.ytaf-update-btn {
+  display: block;
+  margin: 0.4vh 0.75vh 0.8vh;
+  padding: 0.9vh 2vh;
+  background: rgba(0, 212, 255, 0.15);
+  border: 0.19vh solid #00d4ff;
+  border-radius: 0.75vh;
+  color: #ffffff;
+  font-size: 2.1vh;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.ytaf-update-btn:focus {
+  background: rgba(0, 212, 255, 0.35);
+  box-shadow: 0 0 0 0.19vh #00d4ff;
+}

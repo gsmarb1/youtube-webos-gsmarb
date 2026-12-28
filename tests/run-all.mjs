@@ -92,6 +92,7 @@ const full = [
   test(null, 'tests/unit/shortcut-actions-test.cjs'),
   test(null, 'tests/unit/hide-controls-test.cjs'),
   test(null, 'tests/unit/core-log-test.cjs'),
+  test(null, 'tests/unit/update-check-test.cjs'),
   test(null, 'tests/unit/playback-speed-test.cjs'),
   test(null, 'tests/unit/build-config-test.cjs'),
   { build: 'build', flavour: 'legacy', title: 'legacy build (webOS 3 to 6)' },

@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.8.7] - 2026/12/28
+
++ In-app updates: the app checks this repository's `repo.json` on GitHub shortly after launch and every 6 hours while it runs, announces a newer release inside the app (never over a video, once a day per version, Arabic or English by the TV's language), and the settings' new Updates section shows the current/newest version with one button. Where the TV exposes the Luna bridge (older webOS), that button downloads the new .ipk from GitHub and installs it over the app through the Homebrew Channel installer service, with progress. On webOS 25 and newer the app runs in netcast mode without that bridge, so it cannot install itself there: it says so plainly and points at the Homebrew Channel's Update button. The check can be switched off in the same section
+
 ## [0.8.6] - 2026/12/28
 
 GSMARB fork of https://github.com/NicholasBly/youtube-webos (GPL-3.0, original work credited in README).
