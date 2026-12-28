@@ -46,6 +46,7 @@ function load(fetchAnswer, extra) {
     {
       createLogger,
       configRead: () => true,
+      fetch: () => {},
       configAddChangeListener: () => {},
       fetchJsonWithTimeout: () => ({ promise: fetchAnswer }),
       hasLunaBridge: () => true,
