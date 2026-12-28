@@ -29,3 +29,6 @@ _ipk_stash/
 
 # npm run bundle:snapshot (tools/bundle-snapshot.mjs)
 .bundle-snapshot/
+
+# Local modern build output
+dist-modern/
