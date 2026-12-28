@@ -32,6 +32,7 @@ export function lunaCall(uri, params, onResponse, keep) {
     const payload = JSON.stringify(params);
     bridge = new window.PalmServiceBridge();
     liveBridges.push(bridge);
+    /** Hands each service answer to the caller as an object. */
     bridge.onservicecallback = (msg) => {
       let res = null;
       try {

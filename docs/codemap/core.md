@@ -466,7 +466,7 @@ console.error with the module prefix; always printed.
 
 > Luna service calls through PalmServiceBridge, where the TV exposes it. The app runs in netcast mode (appinfo.json), which hides the bridge on webOS 25 and newer; older sets still expose it. Every call is therefore best effort: no bridge, no call, and the caller says so plainly.
 
-52 lines · imported by [features/update-check/index.js](features-update-check.md#mod-index-js)
+53 lines · imported by [features/update-check/index.js](features-update-check.md#mod-index-js)
 
 <a id="fn-luna-js-haslunabridge"></a>
 **`hasLunaBridge()`** · function, exported · L11–13
@@ -476,7 +476,7 @@ Whether this TV lets the app reach Luna services at all.
 - **Called by:** [lunaCall](#fn-luna-js-lunacall), [features/update-check/index.js › canInstallInApp](features-update-check.md#fn-index-js-caninstallinapp), [features/update-check/index.js › installUpdate](features-update-check.md#fn-index-js-installupdate)
 
 <a id="fn-luna-js-lunacall"></a>
-**`lunaCall(uri, params, onResponse, keep)`** · function, exported · L22–52
+**`lunaCall(uri, params, onResponse, keep)`** · function, exported · L22–53
 
 Calls the Luna service at `uri` with `params`; `onResponse(res)` gets each answer as an object (a non-JSON answer comes as {}). The call is dropped after the first answer unless `keep(res)` says more are coming (a subscription). Returns the bridge, or null when there is no bridge or the call would not start.
 
@@ -491,9 +491,9 @@ Lets go of the bridge once its call is done.
 - **Called by:** [lunaCall](#fn-luna-js-lunacall), [lunaCall.bridge.onservicecallback](#fn-luna-js-lunacall-bridge-onservicecallback)
 
 <a id="fn-luna-js-lunacall-bridge-onservicecallback"></a>
-**`lunaCall.bridge.onservicecallback(msg)`** · assigned · L35–45
+**`lunaCall.bridge.onservicecallback(msg)`** · assigned · L36–46
 
-_No description._
+Hands each service answer to the caller as an object.
 
 - **Calls:** [lunaCall.release](#fn-luna-js-lunacall-release)
 

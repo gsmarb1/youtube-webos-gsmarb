@@ -2,7 +2,7 @@
 
 Generated from the source by `tools/codemap.mjs`; do not edit it by hand. After changing code, run `npm run codemap` (`npm test` fails while the map is out of date). A function's description is the comment right above it in the source: improve it there.
 
-**169 modules, 1068 named functions**, 806 of them described (the perf monitor in `src/dev/` is a development tool, not in release builds, and is listed in short form). This page is the index; each folder has a page in [codemap/](codemap/) with every function of its modules. The overview (boot order, the hooks, how a response flows through the filters) is [ARCHITECTURE.md](ARCHITECTURE.md); the same data for scripts is [codemap.json](codemap.json).
+**169 modules, 1068 named functions**, 807 of them described (the perf monitor in `src/dev/` is a development tool, not in release builds, and is listed in short form). This page is the index; each folder has a page in [codemap/](codemap/) with every function of its modules. The overview (boot order, the hooks, how a response flows through the filters) is [ARCHITECTURE.md](ARCHITECTURE.md); the same data for scripts is [codemap.json](codemap.json).
 
 How to read it:
 
@@ -31,7 +31,7 @@ How to read it:
 | [core/innertube.js](codemap/core.md#mod-innertube-js) | 145 | 3 | The InnerTube response shapes the TV app uses: how to tell the kinds of response apart, where each keeps its content, and the item lists a section can hold. |
 | [core/launch.js](codemap/core.md#mod-launch-js) | 120 | 6 | Launch-URL handling, kept apart from the rest of core/. |
 | [core/log.js](codemap/core.md#mod-log-js) | 55 | 6 | One logger for every module. |
-| [core/luna.js](codemap/core.md#mod-luna-js) | 52 | 4 | Luna service calls through PalmServiceBridge, where the TV exposes it. |
+| [core/luna.js](codemap/core.md#mod-luna-js) | 53 | 4 | Luna service calls through PalmServiceBridge, where the TV exposes it. |
 | [core/page-state.js](codemap/core.md#mod-page-state-js) | 73 | 5 | Which kind of page the leanback app is showing, derived from the body class and published as the `ytaf-page-update` window event. |
 | [core/per-video.js](codemap/core.md#mod-per-video-js) | 73 | 7 | One instance per watched video, shared by SponsorBlock and the dislike counter: created when the watch page shows a video, kept across hash changes within the same video, torn down when the video changes, off the watc... |
 | [core/player-state.js](codemap/core.md#mod-player-state-js) | 10 | 0 | The YouTube player API's playback states, as getPlayerState() reports them and as the `yt-player-state-change` event (features/video-quality) carries them. |

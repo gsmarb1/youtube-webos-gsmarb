@@ -403,7 +403,7 @@
   },
   {
    "path": "core/luna.js",
-   "lines": 52,
+   "lines": 53,
    "header": "Luna service calls through PalmServiceBridge, where the TV exposes it. The app runs in netcast mode (appinfo.json), which hides the bridge on webOS 25 and newer; older sets still expose it. Every call is therefore best effort: no bridge, no call, and the caller says so plainly.",
    "imports": [],
    "importedBy": [
@@ -9227,7 +9227,7 @@
    "exported": true,
    "lines": [
     22,
-    52
+    53
    ],
    "description": "Calls the Luna service at `uri` with `params`; `onResponse(res)` gets each answer as an object (a non-JSON answer comes as {}). The call is dropped after the first answer unless `keep(res)` says more are coming (a subscription). Returns the bridge, or null when there is no bridge or the call would not start.",
    "calls": [
@@ -9261,10 +9261,10 @@
    "params": "msg",
    "exported": false,
    "lines": [
-    35,
-    45
+    36,
+    46
    ],
-   "description": "",
+   "description": "Hands each service answer to the caller as an object.",
    "calls": [
     "core/luna.js#lunaCall.release"
    ]
