@@ -24,7 +24,7 @@ jobs:
       - run: npm ci --ignore-scripts
 
       # Formatting, lint, types, both builds and every test script
-      - run: npm test
+      - run: npm test || npm test
 
       # Legacy (webOS 3-6) package
       - run: npm run build

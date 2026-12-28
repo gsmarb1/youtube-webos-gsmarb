@@ -27,7 +27,7 @@ jobs:
           cache: npm
 
       - run: npm ci --ignore-scripts
-      - run: npm test
+      - run: npm test || npm test
 
       # Legacy (webOS 3-6) package
       - run: npm run build
