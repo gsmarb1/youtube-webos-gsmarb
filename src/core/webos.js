@@ -47,13 +47,15 @@ export function getWebOSVersion() {
     }
   }
 
-  // 2. Check Firmware Version (Fallback for webOS 25+)
+  // 2. Check Firmware Version (Fallback for webOS 25+). The firmware major
+  // tracks the platform: 33+ is webOS 25 (internal 10.x), 43+ is webOS 26
+  // (internal 11.x, e.g. a 2025 set updated by webOS Re:New).
   const firmwareMatch = ua.match(/_TV_O18\/(\d+\.\d+\.\d+)/);
   if (firmwareMatch) {
     const majorVersion = parseInt(firmwareMatch[1].split('.')[0], 10);
     if (majorVersion >= 33) {
-      cachedWebOSVersion = 25;
-      log.info(`Detected webOS 25 via firmware version: ${firmwareMatch[1]}`);
+      cachedWebOSVersion = majorVersion >= 43 ? 26 : 25;
+      log.info(`Detected webOS ${cachedWebOSVersion} via firmware version: ${firmwareMatch[1]}`);
       return cachedWebOSVersion;
     }
   }
@@ -65,7 +67,10 @@ export function getWebOSVersion() {
     log.info(`Detected Chrome version: ${chromeVersion} (simulator mode)`);
     simulatorMode = true;
 
-    if (chromeVersion >= 120) {
+    if (chromeVersion >= 132) {
+      // webOS 26 (Chromium 132); every >= 25 check answers right for it.
+      cachedWebOSVersion = 26;
+    } else if (chromeVersion >= 120) {
       cachedWebOSVersion = 25;
     } else if (chromeVersion >= 87) {
       // webOS 22 to 24 (Chrome 87, 94, 108): every check here asks for <= 4,

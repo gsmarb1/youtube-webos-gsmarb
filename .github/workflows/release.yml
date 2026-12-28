@@ -2,10 +2,8 @@ name: Build & Release
 
 on:
   push:
-    branches:
-      - '!*'
     tags:
-      - 'v*.*'
+      - 'v*.*.*'
 
 jobs:
   build-and-release:
@@ -22,16 +20,32 @@ jobs:
           node-version: lts/*
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+      - run: npm test
+
+      # Legacy (webOS 3-6) package
       - run: npm run build
       - run: npm run package
+
+      # webOS 22+ package (the one webOS 25/26 sets such as the
+      # install), renamed the way build_repo.yml expects
+      - run: npm run build:modern
+      - name: Package webOS 22+ build
+        run: |
+          mkdir -p modern
+          npx ares-package -n dist -o modern
+          for f in modern/*.ipk; do mv "$f" "dist/$(basename "${f%.ipk}")_webOS22+.ipk"; done
+          cp dist/*.ipk .
+
       - run: npm run manifest
 
+      # A full release (not a pre-release) so build_repo.yml regenerates
+      # repo.json and Homebrew Channel offers the update on the TV.
       - name: Create release
         uses: ncipollo/release-action@v1
         with:
-          name: 'Release ${{ github.ref }}'
-          prerelease: true
+          name: 'Release ${{ github.ref_name }}'
+          prerelease: false
           draft: false
           allowUpdates: true
           omitNameDuringUpdate: true

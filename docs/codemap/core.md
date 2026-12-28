@@ -715,21 +715,21 @@ Two digits: 5 is "05".
 
 > The platform: which webOS version this is (from the user agent, cached), whether it is the simulator, and the engine features the modules branch on. Read by the features that differ between webOS 3 and 4, webOS 5 and 6, and webOS 22 onward.
 
-95 lines · imports [core/log.js](#mod-log-js) · imported by [core/fetch-timeout.js](#mod-fetch-timeout-js), [features/adblock/flags.js](features-adblock.md#mod-flags-js), [features/emoji-font/index.js](features-emoji-font.md#mod-index-js), [features/return-dislike/constants.js](features-return-dislike.md#mod-constants-js), [features/return-dislike/navigation.js](features-return-dislike.md#mod-navigation-js), [features/sponsorblock/index.js](features-sponsorblock.md#mod-index-js), [features/video-quality/state.js](features-video-quality.md#mod-state-js), [ui/panel/pages.js](ui-panel.md#mod-pages-js), [userScript.js](app.md#mod-userscript-js)
+101 lines · imports [core/log.js](#mod-log-js) · imported by [core/fetch-timeout.js](#mod-fetch-timeout-js), [features/adblock/flags.js](features-adblock.md#mod-flags-js), [features/emoji-font/index.js](features-emoji-font.md#mod-index-js), [features/return-dislike/constants.js](features-return-dislike.md#mod-constants-js), [features/return-dislike/navigation.js](features-return-dislike.md#mod-navigation-js), [features/sponsorblock/index.js](features-sponsorblock.md#mod-index-js), [features/video-quality/state.js](features-video-quality.md#mod-state-js), [ui/panel/pages.js](ui-panel.md#mod-pages-js), [userScript.js](app.md#mod-userscript-js)
 
 **At load:**
 
 - **Calls:** [core/log.js › createLogger](#fn-log-js-createlogger)
 
 <a id="fn-webos-js-getwebosversion"></a>
-**`getWebOSVersion()`** · function, exported · L31–85
+**`getWebOSVersion()`** · function, exported · L31–91
 
 The TV's webOS version from the user agent: the platform year, else the firmware (webOS 25), else the Chromium version (the simulators); 6 when nothing matches. Cached.
 
 - **Called by:** [isLegacyWebOS](#fn-webos-js-islegacywebos), [isWebOS25](#fn-webos-js-iswebos25), [features/adblock/flags.js › recomputeFilterFlags](features-adblock.md#fn-flags-js-recomputefilterflags), [features/emoji-font/index.js (at load)](features-emoji-font.md#mod-index-js), [features/return-dislike/navigation.js (at load)](features-return-dislike.md#mod-navigation-js), [ui/panel/pages.js › buildUITweaksPage](ui-panel.md#fn-pages-js-builduitweakspage), [userScript.js (at load)](app.md#mod-userscript-js)
 
 <a id="fn-webos-js-iswebos25"></a>
-**`isWebOS25()`** · function, exported · L88–90
+**`isWebOS25()`** · function, exported · L94–96
 
 Whether the TV runs webOS 25 or later.
 
@@ -737,7 +737,7 @@ Whether the TV runs webOS 25 or later.
 - **Called by:** [features/video-quality/state.js (at load)](features-video-quality.md#mod-state-js), [userScript.js (at load)](app.md#mod-userscript-js)
 
 <a id="fn-webos-js-islegacywebos"></a>
-**`isLegacyWebOS()`** · function, exported · L93–95
+**`isLegacyWebOS()`** · function, exported · L99–101
 
 Whether the TV runs webOS 6 or older (the legacy build's platforms).
 

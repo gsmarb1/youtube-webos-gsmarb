@@ -656,7 +656,7 @@
   },
   {
    "path": "core/webos.js",
-   "lines": 95,
+   "lines": 101,
    "header": "The platform: which webOS version this is (from the user agent, cached), whether it is the simulator, and the engine features the modules branch on. Read by the features that differ between webOS 3 and 4, webOS 5 and 6, and webOS 22 onward.",
    "imports": [
     {
@@ -9465,7 +9465,7 @@
    "exported": true,
    "lines": [
     31,
-    85
+    91
    ],
    "description": "The TV's webOS version from the user agent: the platform year, else the firmware (webOS 25), else the Chromium version (the simulators); 6 when nothing matches. Cached.",
    "calledBy": [
@@ -9485,8 +9485,8 @@
    "params": "",
    "exported": true,
    "lines": [
-    88,
-    90
+    94,
+    96
    ],
    "description": "Whether the TV runs webOS 25 or later.",
    "calls": [
@@ -9504,8 +9504,8 @@
    "params": "",
    "exported": true,
    "lines": [
-    93,
-    95
+    99,
+    101
    ],
    "description": "Whether the TV runs webOS 6 or older (the legacy build's platforms).",
    "calls": [

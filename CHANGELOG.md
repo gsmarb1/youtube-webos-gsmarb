@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.8.6] - 2026/12/28
+
+GSMARB fork of https://github.com/NicholasBly/youtube-webos (GPL-3.0, original work credited in README).
+
++ webOS 26 detection: firmware 43+ (internal 11.x) and Chromium 132 are now detected as webOS 26 instead of 25, so 2025 sets updated by webOS Re:New take the modern webOS 22+ paths correctly
++ Release automation: a version tag builds both the legacy and webOS 22+ .ipk packages and publishes a full (non-prerelease) GitHub Release, which regenerates repo.json for Homebrew Channel auto-updates
+
 ## [0.8.5] - 2026/11/13
 
 A big one under the hood. Most of this release is based on @mirijanristic's fork (https://github.com/mirijanristic/youtube-webos): the codebase is now split into small modules with an automated test suite, both .ipk files are smaller, and a long list of bugs is fixed. Thanks!

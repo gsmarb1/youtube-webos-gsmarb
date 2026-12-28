@@ -69,9 +69,29 @@ const t = report.check;
       r.lines.warn.join(' | ')
     );
 
+    r = detect(
+      base +
+        'Chrome/132.0.0.0 Safari/537.36 WebAppManager _TV_O18/43.10.20 (LG, OLED55C5, wired)'
+    );
+    t(
+      'firmware 43+ (internal 11.x, set updated to webOS 26): detected 26, counts as 25+',
+      r.sb.getWebOSVersion() === 26 &&
+        r.sb.isWebOS25() &&
+        !r.sb.isLegacyWebOS() &&
+        r.get('simulatorMode') === false &&
+        r.lines.info.some((l) => /Detected webOS 26 via firmware version: 43\.10\.20/.test(l)),
+      r.lines.info.join(' | ')
+    );
+
+    r = detect(base + 'Chrome/132.0.6834.207 Safari/537.36');
+    t(
+      'Chrome 132 alone is the webOS 26 simulator',
+      r.sb.getWebOSVersion() === 26 && r.get('simulatorMode') === true && r.sb.isWebOS25()
+    );
+
     r = detect(base + 'Chrome/130.0.0.0 Safari/537.36');
     t(
-      'Chrome 120+ alone is the webOS 25 simulator',
+      'Chrome 120-131 alone is the webOS 25 simulator',
       r.sb.getWebOSVersion() === 25 && r.get('simulatorMode') === true && r.sb.isWebOS25()
     );
     r = detect(base + 'Chrome/53.0.2785.143 Safari/537.36');

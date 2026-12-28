@@ -40,7 +40,7 @@ How to read it:
 | [core/styles.js](codemap/core.md#mod-styles-js) | 20 | 2 | Every stylesheet of the bundle in one &lt;style> element, put in the page once. |
 | [core/text.js](codemap/core.md#mod-text-js) | 17 | 3 | Small string helpers shared across modules. |
 | [core/version.js](codemap/core.md#mod-version-js) | 8 | 0 | The version the options panel shows in its heading: "0.8.5" for a release, "0.8.5 b2" for test build 2. |
-| [core/webos.js](codemap/core.md#mod-webos-js) | 95 | 3 | The platform: which webOS version this is (from the user agent, cached), whether it is the simulator, and the engine features the modules branch on. |
+| [core/webos.js](codemap/core.md#mod-webos-js) | 101 | 3 | The platform: which webOS version this is (from the user agent, cached), whether it is the simulator, and the engine features the modules branch on. |
 | [core/yt-storage.js](codemap/core.md#mod-yt-storage-js) | 36 | 3 | The records the leanback app keeps in localStorage (JSON, usually { data, creation, expiration }), read and written in one place: a record that is missing, malformed or behind a storage error reads as null, and a writ... |
 | [dev/perf-mon.js](codemap/dev.md#mod-perf-mon-js) | 4741 | 142 | perf-mon.js — YTAF Engine Diagnostics ===================================================================== Dev-only instrumentation for the webOS YouTube mod. |
 | [features/adblock/constants.js](codemap/features-adblock.md#mod-constants-js) | 54 | 0 | String tables shared by the adblock modules. |

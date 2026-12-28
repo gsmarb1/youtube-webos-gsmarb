@@ -1,9 +1,28 @@
-# youtube-webos
+# youtube-webos (GSMARB fork)
+
+> **Original project:** this is a public fork of
+> [NicholasBly/youtube-webos](https://github.com/NicholasBly/youtube-webos),
+> itself an upgraded fork of webosbrew's youtube-webos. All original work
+> belongs to its authors; this fork keeps the same **GPL-3.0** license
+> (see [LICENSE](LICENSE)) and adds device compatibility, cleanup and
+> automatic updates. Upstream: https://github.com/NicholasBly/youtube-webos
 
 An upgraded fork of webosbrew's youtube-webos with extended features and fixes.
 
+## This fork (0.8.6)
+
+- Correctly detects **webOS 26** (internal 11.x, firmware 43+, Chromium 132),
+  including 2025 sets updated by webOS Re:New. Before, such a set was
+  misdetected as webOS 25. The webOS 22+ (modern) build is the right package
+  for it; the legacy build still covers webOS 3-6.
+- Releases are built by GitHub Actions on a version tag and published with
+  both .ipk packages; `repo.json` is regenerated automatically so the
+  Homebrew Channel sees updates from this repository:
+  `https://raw.githubusercontent.com/gsmarb1/youtube-webos-gsmarb/main/repo.json`
+- Arabic install guide: [docs/INSTALL-AR.md](docs/INSTALL-AR.md)
+
 ## Added Features
-- Full support for webOS 3, 4, 5, 6, 22, 23, 24, and 25 (2016 and newer LG TVs) (webOS 1 and 2 currently not supported)
+- Full support for webOS 3, 4, 5, 6, 22, 23, 24, 25, and 26 (2016 and newer LG TVs) (webOS 1 and 2 currently not supported)
 - Enhanced AdBlock Engine: New schema-based filtering system (cleaner Home, Search, and Shorts)
 - Filter out QR code + Shop button overlays during video playback
 - Enhanced Menu UI + Themes
@@ -60,7 +79,7 @@ Review changes made since 0.3.8 [here](https://github.com/NicholasBly/youtube-we
 
 ## Installation
 
-- Use [webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) - app is available via repo link: https://raw.githubusercontent.com/NicholasBly/youtube-webos/main/repo.json
+- Use [webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) - app is available via repo link: https://raw.githubusercontent.com/gsmarb1/youtube-webos-gsmarb/main/repo.json
 - Use [Device Manager app](https://github.com/webosbrew/dev-manager-desktop) - see [Releases](https://github.com/NicholasBly/youtube-webos/releases) for a
   prebuilt `.ipk` binary file. A webOS22+ .ipk is available for users on 2022+ TVs, supporting webOS22-25. These are lighter, more optimized builds for newer hardware, without translation layers needed for older TVs.
 - Use [webOS TV CLI tools](https://webostv.developer.lge.com/develop/tools/cli-installation) -
